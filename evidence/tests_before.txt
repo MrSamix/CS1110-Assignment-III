@@ -1,0 +1,69 @@
+FAIL: [D1] 50 copies is valid
+FAIL: [D1] max pages with max copies is valid
+FAIL: [D1] 50-copy job is scheduled
+FAIL: [D1] invalid IDs keep arrival order
+FAIL: [D1] invalid jobs use no paper
+FAIL: [D1] report totals include the 50-copy job
+FAIL: [D2] duplex 5 pages x 2 copies = 6 sheets
+FAIL: [D2] duplex 3 pages x 2 copies = 4 sheets
+FAIL: [D2] duplex 1 page x 50 copies = 50 sheets
+FAIL: [D2] duplex 99 pages x 50 copies = 2500 sheets
+FAIL: [D2] 6-sheet duplex job is deferred with 5 sheets left
+FAIL: [D2] deferred duplex job uses no paper
+FAIL: [D2] duplex job uses exactly 6 sheets
+FAIL: [D2] report counts 6 duplex sheets
+FAIL: [D3] urgent jobs first, arrival order kept within priority
+FAIL: [D3] urgent job gets the paper first in the report
+--- expected
+Job 46 | sheets=4 | cost_micros=400
+Job 47 | sheets=1 | cost_micros=100
+Deferred: 45
+Invalid:
+Total sheets: 5
+Remaining sheets: 0
+Total cost (micro-UAH): 500
+--- actual
+Job 45 | sheets=4 | cost_micros=400
+Job 47 | sheets=1 | cost_micros=100
+Deferred: 46
+Invalid:
+Total sheets: 5
+Remaining sheets: 0
+Total cost (micro-UAH): 500
+FAIL: [D4] 2148 sheets x 1000000 (exceeds INT_MAX)
+FAIL: [D4] max budget x max price = 5000000000
+FAIL: [D4] bulk scenario: 64-bit costs from plan to report
+--- expected
+Job 301 | sheets=3200 | cost_micros=3200000000
+Job 302 | sheets=4 | cost_micros=4000000
+Deferred:
+Invalid:
+Total sheets: 3204
+Remaining sheets: 796
+Total cost (micro-UAH): 3204000000
+--- actual
+Job 301 | sheets=3200 | cost_micros=-1094967296
+Job 302 | sheets=4 | cost_micros=4000000
+Deferred:
+Invalid:
+Total sheets: 3204
+Remaining sheets: 796
+Total cost (micro-UAH): -1090967296
+FAIL: [D1][D2][D3] busy scenario from plan to report
+--- expected
+Job 202 | sheets=4 | cost_micros=800000
+Job 204 | sheets=1 | cost_micros=200000
+Deferred: 201 203
+Invalid:
+Total sheets: 5
+Remaining sheets: 3
+Total cost (micro-UAH): 1000000
+--- actual
+Job 201 | sheets=6 | cost_micros=1200000
+Job 204 | sheets=1 | cost_micros=200000
+Deferred: 202
+Invalid: 203
+Total sheets: 7
+Remaining sheets: 1
+Total cost (micro-UAH): 1400000
+20 check(s) failed

@@ -1,0 +1,131 @@
+# Visual Studio 18.0 debugger (DTE), devenv PID 26280
+# Command: print_queue.exe busy
+# Session: busy after the fixes: 203 is valid, urgent 202 is considered first and needs 4 sheets
+# Breakpoint job.cpp:6
+# Breakpoint planner.cpp:25
+# Breakpoint planner.cpp:56
+# Breakpoint job.cpp:11
+# Breakpoint planner.cpp:38
+# Breakpoint main.cpp:77
+
+== Stop 1: breakpoint at job.cpp:6 in valid_job
+    job.id = 201
+    job.copies = 1
+    valid_copies = true
+
+== Stop 2: breakpoint at job.cpp:6 in valid_job
+    job.id = 202
+    job.copies = 2
+    valid_copies = true
+
+== Stop 3: breakpoint at job.cpp:6 in valid_job
+    job.id = 203
+    job.copies = 50
+    valid_copies = true
+
+== Stop 4: breakpoint at job.cpp:6 in valid_job
+    job.id = 204
+    job.copies = 1
+    valid_copies = true
+
+== Stop 5: breakpoint at planner.cpp:25 in `anonymous-namespace'::prioritize::__l2::<lambda>
+    left.id = 202
+    left.priority = urgent (1)
+    right.id = 201
+    right.priority = normal (0)
+
+== Stop 6: breakpoint at planner.cpp:25 in `anonymous-namespace'::prioritize::__l2::<lambda>
+    left.id = 203
+    left.priority = normal (0)
+    right.id = 202
+    right.priority = urgent (1)
+
+== Stop 7: breakpoint at planner.cpp:25 in `anonymous-namespace'::prioritize::__l2::<lambda>
+    left.id = 203
+    left.priority = normal (0)
+    right.id = 201
+    right.priority = normal (0)
+
+== Stop 8: breakpoint at planner.cpp:25 in `anonymous-namespace'::prioritize::__l2::<lambda>
+    left.id = 204
+    left.priority = normal (0)
+    right.id = 202
+    right.priority = urgent (1)
+
+== Stop 9: breakpoint at planner.cpp:25 in `anonymous-namespace'::prioritize::__l2::<lambda>
+    left.id = 204
+    left.priority = normal (0)
+    right.id = 203
+    right.priority = normal (0)
+
+== Stop 10: breakpoint at planner.cpp:56 in make_plan
+    valid = { size=4 }
+        [0] = {id=202 pages=3 copies=2 ...}
+        [1] = {id=201 pages=6 copies=1 ...}
+        [2] = {id=203 pages=1 copies=50 ...}
+        [3] = {id=204 pages=1 copies=1 ...}
+    valid[0].priority = urgent (1)
+
+== Stop 11: breakpoint at job.cpp:11 in required_sheets
+    job.id = 202
+    job.pages = 3
+    job.copies = 2
+    job.duplex = true
+    sheets_per_copy = 2
+
+== Stop 12: breakpoint at planner.cpp:38 in `anonymous namespace'::consider_job
+    job.id = 202
+    job.priority = urgent (1)
+    sheets = 4
+    plan.remaining_sheets = 8
+
+== Stop 13: breakpoint at job.cpp:11 in required_sheets
+    job.id = 201
+    job.pages = 6
+    job.copies = 1
+    job.duplex = false
+    sheets_per_copy = 6
+
+== Stop 14: breakpoint at planner.cpp:38 in `anonymous namespace'::consider_job
+    job.id = 201
+    job.priority = normal (0)
+    sheets = 6
+    plan.remaining_sheets = 4
+
+== Stop 15: breakpoint at job.cpp:11 in required_sheets
+    job.id = 203
+    job.pages = 1
+    job.copies = 50
+    job.duplex = false
+    sheets_per_copy = 1
+
+== Stop 16: breakpoint at planner.cpp:38 in `anonymous namespace'::consider_job
+    job.id = 203
+    job.priority = normal (0)
+    sheets = 50
+    plan.remaining_sheets = 4
+
+== Stop 17: breakpoint at job.cpp:11 in required_sheets
+    job.id = 204
+    job.pages = 1
+    job.copies = 1
+    job.duplex = false
+    sheets_per_copy = 1
+
+== Stop 18: breakpoint at planner.cpp:38 in `anonymous namespace'::consider_job
+    job.id = 204
+    job.priority = normal (0)
+    sheets = 1
+    plan.remaining_sheets = 4
+
+== Stop 19: breakpoint at main.cpp:77 in main
+    plan.scheduled = { size=2 }
+        [0] = {id=202 sheets=4 }
+        [1] = {id=204 sheets=1 }
+    plan.deferred = { size=2 }
+        [0] = 201
+        [1] = 203
+    plan.invalid = { size=0 }
+    plan.remaining_sheets = 3
+
+== Session ends after main.cpp:77

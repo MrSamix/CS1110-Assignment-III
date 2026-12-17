@@ -1,0 +1,36 @@
+# Visual Studio 18.0 debugger (DTE), devenv PID 4944
+# Command: print_queue.exe bulk
+# Session: bulk: negative cost; plan is correct, the value breaks in summarize (report.cpp)
+# Breakpoint main.cpp:77
+# Breakpoint report.cpp:24
+# Breakpoint main.cpp:78
+
+== Stop 1: breakpoint at main.cpp:77 in main
+    plan.scheduled = { size=2 }
+        [0] = {id=301 sheets=3200 }
+        [1] = {id=302 sheets=4 }
+    plan.remaining_sheets = 796
+    scenario.price_per_sheet_micros = 1000000
+
+== Stop 2: breakpoint at report.cpp:24 in summarize
+  Call stack:
+    #0 summarize  [report.cpp:24]
+    #1 main  [main.cpp:77]
+    job.id = 301
+    job.sheets = 3200
+    price_per_sheet_micros = 1000000
+    cost = 3200000000
+    (long long)job.sheets * price_per_sheet_micros = 3200000000
+
+== Stop 3: breakpoint at report.cpp:24 in summarize
+    job.id = 302
+    job.sheets = 4
+    price_per_sheet_micros = 1000000
+    cost = 4000000
+    (long long)job.sheets * price_per_sheet_micros = 4000000
+
+== Stop 4: breakpoint at main.cpp:78 in main
+    report.total_sheets = 3204
+    report.total_cost_micros = 3204000000
+
+== Session ends after main.cpp:78
