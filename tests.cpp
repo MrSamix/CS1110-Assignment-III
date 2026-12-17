@@ -217,6 +217,41 @@ void test_bulk_from_plan_to_report() {
                 "[D4] bulk scenario: 64-bit costs from plan to report");
 }
 
+// --- Цільовий DEBUG-запис job_considered: є в debug, немає в info, off - тиша ---
+
+void test_debug_record_by_level() {
+    const std::vector<Job> jobs{
+        {81, 4, 1, false, Priority::normal},
+        {82, 0, 1, false, Priority::normal},
+        {83, 3, 1, false, Priority::normal},
+    };
+    std::ostringstream debug_log;
+    std::ostringstream info_log;
+    std::ostringstream off_log;
+    const auto debug_report = plan_to_report(jobs, 5, 100, {LogLevel::debug, &debug_log});
+    const auto info_report = plan_to_report(jobs, 5, 100, {LogLevel::info, &info_log});
+    const auto off_report = plan_to_report(jobs, 5, 100, {LogLevel::off, &off_log});
+
+    const std::string first =
+        "DEBUG event=job_considered job_id=81 priority=normal pages=4 copies=1 duplex=0"
+        " sheets=4 remaining=5\n";
+    const std::string second =
+        "DEBUG event=job_considered job_id=83 priority=normal pages=3 copies=1 duplex=0"
+        " sheets=3 remaining=1\n";
+    expect_text(debug_log.str(),
+                "WARN event=invalid_job job_id=82 reason=limits\n" + first +
+                    "INFO event=job_scheduled job_id=81 sheets=4\n" + second +
+                    "INFO event=job_deferred job_id=83 reason=budget\n",
+                "[LOG] debug level writes job_considered with ID and data");
+    expect(info_log.str().find("job_considered") == std::string::npos,
+           "[LOG] info level has no job_considered record");
+    expect(info_log.str().find("INFO event=job_scheduled job_id=81 sheets=4") != std::string::npos,
+           "[LOG] info level keeps INFO records");
+    expect(off_log.str().empty(), "[LOG] off level stays silent");
+    expect(debug_report == off_report && info_report == off_report,
+           "[LOG] log level does not change plan or report");
+}
+
 // --- Сценарії з main.cpp: план -> підсумки -> звіт ---
 
 void test_demo_from_plan_to_report() {
@@ -271,6 +306,7 @@ int main() {
     test_budget_edges();
     test_cost_uses_64_bits();
     test_bulk_from_plan_to_report();
+    test_debug_record_by_level();
     test_demo_from_plan_to_report();
     test_busy_from_plan_to_report();
 
