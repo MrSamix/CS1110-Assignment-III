@@ -1,0 +1,21 @@
+# Артефакти збірки cl / clang++ (README: не додавати виконувані файли)
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.idb
+*.lib
+*.exp
+
+# Локальний проєкт Visual Studio та його вихідні теки
+.vs/
+x64/
+Debug/
+Release/
+ConsoleA.*/
+*.sln
+*.slnx
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
