@@ -1,0 +1,19 @@
+# Visual Studio 18.0 debugger (DTE), devenv PID 26844
+# Command: print_queue_ubsan.exe bulk
+# Session: bulk built with -fsanitize-trap=signed-integer-overflow: stop on the trap
+
+== Stop 1: unhandled exception at report.cpp:23 in summarize
+  Call stack:
+    #0 summarize  [report.cpp:23]
+    #1 main  [main.cpp:77]
+  First project frame: summarize [report.cpp:23]
+    job.id = 301
+    job.sheets = 3200
+    price_per_sheet_micros = 1000000
+    (long long)job.sheets * price_per_sheet_micros = 3200000000
+    report.total_cost_micros = 0
+    (int)*((unsigned char*)@rip + 0),x = 0x00000067
+    (int)*((unsigned char*)@rip + 1),x = 0x0000000f
+    (int)*((unsigned char*)@rip + 2),x = 0x000000b9
+    (int)*((unsigned char*)@rip + 3),x = 0x00000040
+    (int)*((unsigned char*)@rip + 4),x = 0x0000000c

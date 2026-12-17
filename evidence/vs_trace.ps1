@@ -256,6 +256,7 @@ finally {
         ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
     if (-not $vs.HasExited) { Stop-Process -Id $vs.Id -Force }
     [RetryMessageFilter]::Revoke()
-    [System.IO.File]::WriteAllLines((Join-Path (Get-Location) $Out), $transcript,
+    # Path.Combine keeps an absolute -Out as is and resolves a relative one.
+    [System.IO.File]::WriteAllLines([System.IO.Path]::Combine((Get-Location).Path, $Out), $transcript,
         (New-Object System.Text.UTF8Encoding $false))
 }

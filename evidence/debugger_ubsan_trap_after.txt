@@ -1,0 +1,5 @@
+# Visual Studio 18.0 debugger (DTE), devenv PID 27564
+# Command: print_queue_ubsan.exe bulk
+# Session: bulk built with -fsanitize-trap=signed-integer-overflow: stop on the trap
+
+== Program finished (debugger mode 1)
