@@ -7,6 +7,6 @@ bool valid_job(const Job& job) {
 }
 
 int required_sheets(const Job& job) {
-    const int total_pages = job.pages * job.copies;
-    return job.duplex ? (total_pages + 1) / 2 : total_pages;
+    const int sheets_per_copy = job.duplex ? (job.pages + 1) / 2 : job.pages;
+    return sheets_per_copy * job.copies;
 }
