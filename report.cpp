@@ -20,7 +20,7 @@ PrintReport summarize(const Plan& plan, int price_per_sheet_micros) {
     PrintReport report;
     report.lines.reserve(plan.scheduled.size());
     for (const auto& job : plan.scheduled) {
-        const std::int64_t cost = job.sheets * price_per_sheet_micros;
+        const std::int64_t cost = static_cast<std::int64_t>(job.sheets) * price_per_sheet_micros;
         report.lines.push_back({job.id, job.sheets, cost});
         report.total_sheets += job.sheets;
         report.total_cost_micros += cost;
