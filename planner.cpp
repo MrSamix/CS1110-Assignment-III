@@ -22,7 +22,7 @@ std::vector<Job> collect_valid(const std::vector<Job>& jobs,
 
 void prioritize(std::vector<Job>& jobs) {
     std::stable_sort(jobs.begin(), jobs.end(), [](const Job& left, const Job& right) {
-        return left.priority < right.priority;
+        return left.priority == Priority::urgent && right.priority != Priority::urgent;
     });
 }
 
